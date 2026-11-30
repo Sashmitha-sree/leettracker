@@ -1,47 +1,39 @@
 class Solution {
     public List<Integer> spiralOrder(int[][] matrix) {
+        int m=matrix.length;
+        int n=matrix[0].length;
 
-        List<Integer> result = new ArrayList<>();
-
-        int rows = matrix.length;
-        int cols = matrix[0].length;
-
-        int top = 0;
-        int bottom = rows - 1;
-        int left = 0;
-        int right = cols - 1;
-
-        while (top <= bottom && left <= right) {
-
-            // 1. Left → Right
-            for (int i = left; i <= right; i++) {
-                result.add(matrix[top][i]);
+        List<Integer> result=new ArrayList<>();
+        int left=0;
+        int right=n-1;
+        int up=0;
+        int down=m-1;
+        
+        while(left<=right && up<=down){
+            for(int i=left;i<=right;i++){
+                result.add(matrix[up][i]);
             }
-            top++;
+            up++;
 
-            // 2. Top → Bottom
-            for (int i = top; i <= bottom; i++) {
+            for(int i=up;i<=down;i++){
                 result.add(matrix[i][right]);
             }
             right--;
 
-            // 3. Right → Left
-            if (top <= bottom) {
-                for (int i = right; i >= left; i--) {
-                    result.add(matrix[bottom][i]);
+            if(up<=down){
+                for(int i=right;i>=left;i--){
+                    result.add(matrix[down][i]);
                 }
-                bottom--;
+                down--;
             }
-
-            // 4. Bottom → Top
-            if (left <= right) {
-                for (int i = bottom; i >= top; i--) {
+   
+            if(left<=right){
+                for(int i=down;i>=up;i--){
                     result.add(matrix[i][left]);
                 }
                 left++;
             }
         }
-
         return result;
     }
 }
