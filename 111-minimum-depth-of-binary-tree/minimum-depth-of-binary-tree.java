@@ -18,7 +18,6 @@ class Solution {
    
     public int minDepth(TreeNode root) {
         return mindep(root);
-        
     }
 
     public int mindep(TreeNode root){
@@ -28,7 +27,6 @@ class Solution {
         if(root.left == null) {
             return 1 + mindep(root.right);
         }
-
         if(root.right == null) {
             return 1 + mindep(root.left);
         }
